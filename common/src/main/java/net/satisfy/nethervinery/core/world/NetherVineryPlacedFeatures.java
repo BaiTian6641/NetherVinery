@@ -13,6 +13,6 @@ public class NetherVineryPlacedFeatures {
 
 
     public static ResourceKey<PlacedFeature> registerKey(String name) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, new NetherVineryIdentifier(name));
+        return ResourceKey.create(Registries.PLACED_FEATURE, NetherVineryIdentifier.of(name));
     }
 }

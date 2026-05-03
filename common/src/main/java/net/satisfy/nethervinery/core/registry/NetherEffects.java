@@ -28,7 +28,7 @@ public class NetherEffects {
         if(Platform.isForge()){
             return MOB_EFFECTS.register(name, effect);
         }
-        return MOB_EFFECTS_REGISTRAR.register(new NetherVineryIdentifier(name), effect);
+        return MOB_EFFECTS_REGISTRAR.register(NetherVineryIdentifier.of(name), effect);
     }
 
     public static void init(){

@@ -12,7 +12,7 @@ public class NetherVineryConfiguredFeatures {
 
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new NetherVineryIdentifier(name));
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, NetherVineryIdentifier.of(name));
     }
 
 }

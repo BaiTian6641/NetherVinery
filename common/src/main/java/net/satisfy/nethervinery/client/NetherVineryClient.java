@@ -1,5 +1,6 @@
 package net.satisfy.nethervinery.client;
 
+import dev.architectury.registry.client.level.entity.EntityModelLayerRegistry;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
 import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
 import dev.architectury.registry.client.rendering.RenderTypeRegistry;
@@ -8,6 +9,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import net.satisfy.nethervinery.client.render.block.NetherLatticeRenderer;
 import net.satisfy.nethervinery.client.render.block.storage.*;
 import net.satisfy.nethervinery.core.registry.NetherEntityTypeRegistry;
 import net.satisfy.nethervinery.core.registry.NetherObjectRegistry;
@@ -44,10 +46,21 @@ public class NetherVineryClient {
                 NetherObjectRegistry.OBSIDIAN_STEM.get()
         );
 
-        BlockEntityRendererRegistry.register(NetherEntityTypeRegistry.STORAGE_ENTITY.get(), context -> new NetherStorageBlockEntityRenderer());
-
         registerNetherStorageType();
+        registerBlockEntityRenderer();
+    }
 
+    public static void preInitClient() {
+        registerEntityModelLayer();
+    }
+
+    private static void registerBlockEntityRenderer() {
+        BlockEntityRendererRegistry.register(NetherEntityTypeRegistry.STORAGE_ENTITY.get(), context -> new NetherStorageBlockEntityRenderer());
+        BlockEntityRendererRegistry.register(NetherEntityTypeRegistry.LATTICE_ENTITY.get(), NetherLatticeRenderer::new);
+    }
+
+    private static void registerEntityModelLayer() {
+        EntityModelLayerRegistry.register(NetherLatticeRenderer.LAYER_LOCATION, NetherLatticeRenderer::getTexturedModelData);
     }
 
 

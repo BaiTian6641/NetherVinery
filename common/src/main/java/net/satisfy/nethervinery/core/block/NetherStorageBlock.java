@@ -9,7 +9,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.Containers;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +37,7 @@ public abstract class NetherStorageBlock extends FacingBlock implements EntityBl
     }
 
     @Override
-    public @NotNull InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public @NotNull InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         BlockEntity blockEntity = world.getBlockEntity(pos);
         if (blockEntity instanceof NetherStorageBlockEntity shelfBlockEntity) {
             Optional<Tuple<Float, Float>> optional = GeneralUtil.getRelativeHitCoordinatesForBlockFace(hit, state.getValue(FACING), unAllowedDirections());
@@ -54,7 +53,7 @@ public abstract class NetherStorageBlock extends FacingBlock implements EntityBl
                     remove(world, pos, player, shelfBlockEntity, i);
                     return InteractionResult.sidedSuccess(world.isClientSide);
                 } else {
-                    ItemStack stack = player.getItemInHand(hand);
+                    ItemStack stack = player.getMainHandItem();
                     if (!stack.isEmpty() && canInsertStack(stack)) {
                         add(world, pos, player, shelfBlockEntity, stack, i);
                         return InteractionResult.sidedSuccess(world.isClientSide);

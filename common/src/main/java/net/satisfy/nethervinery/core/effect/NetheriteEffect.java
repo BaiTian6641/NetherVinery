@@ -3,7 +3,6 @@ package net.satisfy.nethervinery.core.effect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 
 public class NetheriteEffect extends MobEffect {
 
@@ -12,18 +11,13 @@ public class NetheriteEffect extends MobEffect {
     }
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;
     }
 
     @Override
-    public void applyEffectTick(LivingEntity entity, int amplifier) {
-        entity.invulnerableTime = Integer.MAX_VALUE;
-    }
-
-    @Override
-    public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
-        super.removeAttributeModifiers(entity, attributeMap, amplifier);
-        entity.invulnerableTime = 0;
+    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+        entity.invulnerableTime = Math.max(entity.invulnerableTime, 20);
+        return true;
     }
 }

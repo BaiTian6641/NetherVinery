@@ -23,6 +23,7 @@ public class NetherVineryFabric implements ModInitializer {
 
         try {
             NetherVinery.init();
+            NetherVinery.commonSetup();
 
             VineryFabricConfig config = AutoConfig.getConfigHolder(VineryFabricConfig.class).getConfig();
             LOGGER.info("Vinery configuration loaded successfully: {}", config);

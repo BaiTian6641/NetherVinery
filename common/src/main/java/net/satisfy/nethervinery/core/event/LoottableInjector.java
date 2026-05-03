@@ -1,37 +1,42 @@
 package net.satisfy.nethervinery.core.event;
 
 import dev.architectury.event.events.common.LootEvent;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import net.minecraft.world.level.storage.loot.entries.LootTableReference;
-import net.satisfy.nethervinery.core.NetherVinery;
+import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
+import net.satisfy.nethervinery.core.util.NetherVineryIdentifier;
 
 public class LoottableInjector {
-    public static void InjectLoot(ResourceLocation id, LootEvent.LootTableModificationContext context) {
-        String prefix = "minecraft:chests/";
-        String name = id.toString();
+    public static void injectLoot(ResourceKey<LootTable> key, LootEvent.LootTableModificationContext context) {
+        ResourceLocation id = key.location();
+        if (!"minecraft".equals(id.getNamespace())) {
+            return;
+        }
 
-        if (name.startsWith(prefix)) {
-            String file = name.substring(name.indexOf(prefix) + prefix.length());
-            switch (file) {
-                case "bastion_treasure", "ruined_portal", "bastion_other",
-                        "bastion_hoglin_stable" ->
-                        context.addPool(getPool(file));
-                default -> {
-                }
+        String path = id.getPath();
+        if (!path.startsWith("chests/")) {
+            return;
+        }
+
+        String file = path.substring("chests/".length());
+        switch (file) {
+            case "bastion_treasure", "ruined_portal", "bastion_other", "bastion_hoglin_stable" -> context.addPool(getPool(file));
+            default -> {
             }
         }
     }
 
-    public static LootPool getPool(String entryName) {
-        return LootPool.lootPool().add(getPoolEntry(entryName)).build();
+    public static LootPool.Builder getPool(String entryName) {
+        return LootPool.lootPool().add(getPoolEntry(entryName));
     }
 
-    @SuppressWarnings("rawtypes")
-    private static LootPoolEntryContainer.Builder getPoolEntry(String name) {
-        ResourceLocation table = new ResourceLocation(NetherVinery.MODID, "chests/" + name);
-        return LootTableReference.lootTableReference(table);
+    private static LootPoolEntryContainer.Builder<?> getPoolEntry(String name) {
+        ResourceKey<LootTable> table = ResourceKey.create(Registries.LOOT_TABLE, NetherVineryIdentifier.of("chests/" + name));
+        return NestedLootTable.lootTableReference(table);
     }
 }
 

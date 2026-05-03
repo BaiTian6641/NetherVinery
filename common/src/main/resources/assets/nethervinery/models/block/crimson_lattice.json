@@ -2,10 +2,10 @@
 	"credit": "Made by Satisfy",
 	"parent": "block/block",
 	"textures": {
-		"0": "vinery:block/lattice/lattice_support_b_crimson",
-		"2": "vinery:block/lattice/lattice_support_c_crimson",
-		"3": "vinery:block/lattice/lattice_support_a_crimson",
-		"particle": "vinery:block/lattice/lattice_support_b_crimson"
+		"0": "nethervinery:block/reinforced_crimson_planks",
+		"2": "nethervinery:block/reinforced_crimson_planks",
+		"3": "nethervinery:block/reinforced_crimson_planks",
+		"particle": "nethervinery:block/reinforced_crimson_planks"
 	},
 	"elements": [
 		{

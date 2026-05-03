@@ -5,7 +5,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -21,10 +21,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.satisfy.vinery.core.item.GrapeItem;
+import net.satisfy.vinery.core.block.state.properties.GrapeProperty;
 import net.satisfy.vinery.core.registry.GrapeTypeRegistry;
 import net.satisfy.vinery.core.registry.ObjectRegistry;
 import net.satisfy.vinery.core.registry.SoundEventRegistry;
-import net.satisfy.vinery.core.util.GrapeProperty;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -137,11 +137,10 @@ public class NetherGrapevinePotBlock extends Block {
     }
 
     @Override
-    public @NotNull InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        final ItemStack stack = player.getItemInHand(hand);
+    public @NotNull ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (state.getValue(STAGE) > 3 || state.getValue(STORAGE) >= getMaxStorage()) {
             if (stack.getItem() instanceof GrapeItem) {
-                return InteractionResult.PASS;
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }
         }
         if (stack.getItem() instanceof GrapeItem grape) {
@@ -171,7 +170,7 @@ public class NetherGrapevinePotBlock extends Block {
             if (playSound) {
                 world.playSound(player, pos, SoundEvents.CORAL_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.SUCCESS;
         } else if (stack.is(ObjectRegistry.WINE_BOTTLE.get().asItem())) {
             if (canTakeWine(state, stack)) {
                 final ItemStack output = state.getValue(GRAPEVINE_TYPE).getBottle().getDefaultInstance();
@@ -186,11 +185,11 @@ public class NetherGrapevinePotBlock extends Block {
                 if (!player.getInventory().add(output)) {
                     player.drop(output, false, false);
                 }
-                return InteractionResult.SUCCESS;
+                return ItemInteractionResult.SUCCESS;
             }
 
         }
-        return InteractionResult.PASS;
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     private boolean isFilled(BlockState state) {

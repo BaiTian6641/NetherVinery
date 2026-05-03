@@ -13,7 +13,7 @@ import java.util.function.Predicate;
 public class NetherVineryBiomeModification {
 
     public static void init() {
-        BiomeModification world = BiomeModifications.create(new NetherVineryIdentifier("world_features"));
+        BiomeModification world = BiomeModifications.create(NetherVineryIdentifier.of("world_features"));
         Predicate<BiomeSelectionContext> crimsonBiomes = getVinerySelector("spawns_crimson_grape");
         Predicate<BiomeSelectionContext> warpedBiomes = getVinerySelector("spawns_warped_grape");
 
@@ -24,7 +24,7 @@ public class NetherVineryBiomeModification {
     }
 
     private static Predicate<BiomeSelectionContext> getVinerySelector(String path) {
-        return BiomeSelectors.tag(TagKey.create(Registries.BIOME, new NetherVineryIdentifier(path)));
+        return BiomeSelectors.tag(TagKey.create(Registries.BIOME, NetherVineryIdentifier.of(path)));
     }
 
 

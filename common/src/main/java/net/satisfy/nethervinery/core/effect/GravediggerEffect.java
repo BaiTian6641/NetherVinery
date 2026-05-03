@@ -7,8 +7,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.InstantenousMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 public class GravediggerEffect extends InstantenousMobEffect {
 
@@ -17,7 +19,17 @@ public class GravediggerEffect extends InstantenousMobEffect {
     }
 
     @Override
-    public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+        teleportToLastDeath(livingEntity);
+        return true;
+    }
+
+    @Override
+    public void applyInstantenousEffect(@Nullable Entity source, @Nullable Entity attacker, LivingEntity livingEntity, int amplifier, double proximity) {
+        teleportToLastDeath(livingEntity);
+    }
+
+    private void teleportToLastDeath(LivingEntity livingEntity) {
         if (livingEntity instanceof ServerPlayer serverPlayer) {
             serverPlayer.getLastDeathLocation().ifPresent(deathLocation -> {
                 ResourceKey<Level> deathDimension = deathLocation.dimension();
@@ -32,7 +44,7 @@ public class GravediggerEffect extends InstantenousMobEffect {
     }
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return duration == 1;
     }
 

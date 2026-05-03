@@ -6,8 +6,8 @@ import net.satisfy.vinery.core.util.GrapeType;
 
 public class NetherGrapeTypes {
 
-    public static final GrapeType CRIMSON = GrapeTypeRegistry.registerGrapeType("crimson");
-    public static final GrapeType WARPED = GrapeTypeRegistry.registerGrapeType("warped");
+    public static final GrapeType CRIMSON = GrapeTypeRegistry.registerGrapeType("crimson", false, true);
+    public static final GrapeType WARPED = GrapeTypeRegistry.registerGrapeType("warped", false, false);
 
     public static void register() {
     }

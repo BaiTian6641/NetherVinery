@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[43,)"
+loaderVersion = "[4,)"
 license = "Custom"
 
 [[mods]]
@@ -7,35 +7,35 @@ modId = "nethervinery"
 version = "${version}"
 displayName = "[Let's Do] NetherVinery"
 authors = "satisfy"
-icon = "pack.png"
+logoFile = "pack.png"
 description = '''
 Welcome to Nether Vinery! New grapes, new decor - all in the style of the Nether.
 '''
 
 [[dependencies.nethervinery]]
-modId = "forge"
-mandatory = true
-versionRange = "[43,)"
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.nethervinery]]
 modId = "minecraft"
-mandatory = true
-versionRange = "[1.20.1,)"
+type = "required"
+versionRange = "[1.21.1, 1.22)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.nethervinery]]
 modId = "architectury"
-mandatory = true
-versionRange = "[9.0.8,)"
+type = "required"
+versionRange = "[13.0.8,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.nethervinery]]
 modId = "vinery"
-mandatory = true
-versionRange = "[1.4.32,)"
+type = "required"
+versionRange = "[1.5.3,)"
 ordering = "AFTER"
 side = "BOTH"

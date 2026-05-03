@@ -64,16 +64,13 @@ public class NetherApplePressBlock extends Block {
 	}
 
 	@Override
-	public void playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player) {
+	public @NotNull BlockState playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player) {
 		if (!player.isCreative()) {
 			DoubleBlockHalf half = state.getValue(HALF);
 			BlockPos otherPartPos = (half == DoubleBlockHalf.LOWER) ? pos.above() : pos.below();
-			BlockState otherPartState = world.getBlockState(otherPartPos);
-            if (otherPartState.getBlock() == this) {
-                otherPartState.getValue(HALF);
-            }
+            world.getBlockState(otherPartPos);
         }
-		super.playerWillDestroy(world, pos, state, player);
+		return super.playerWillDestroy(world, pos, state, player);
 	}
 
 	@Override

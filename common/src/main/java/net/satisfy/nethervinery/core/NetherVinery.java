@@ -2,6 +2,7 @@ package net.satisfy.nethervinery.core;
 
 import net.satisfy.nethervinery.core.event.CommonEvents;
 import net.satisfy.nethervinery.core.registry.*;
+import net.satisfy.nethervinery.core.util.NetherWineEffectSetup;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -16,5 +17,9 @@ public class NetherVinery {
         NetherGrapeTypes.addGrapeAttributes();
         NetherEffects.init();
         CommonEvents.init();
+    }
+
+    public static void commonSetup() {
+        NetherWineEffectSetup.setupWineEffects();
     }
 }

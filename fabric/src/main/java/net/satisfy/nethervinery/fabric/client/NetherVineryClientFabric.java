@@ -7,6 +7,7 @@ public class NetherVineryClientFabric implements ClientModInitializer {
     
     @Override
     public void onInitializeClient() {
+        NetherVineryClient.preInitClient();
         NetherVineryClient.onInitializeClient();
     }
 }

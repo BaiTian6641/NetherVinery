@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.Set;
 
 public class NetherStorageTypeRegistry {
-    public static final ResourceLocation BIG_BOTTLE = new NetherVineryIdentifier("big_bottle");
-    public static final ResourceLocation FOUR_BOTTLE = new NetherVineryIdentifier("four_bottle");
-    public static final ResourceLocation NINE_BOTTLE = new NetherVineryIdentifier("nine_bottle");
-    public static final ResourceLocation WINE_BOTTLE = new NetherVineryIdentifier("wine_bottle");
+    public static final ResourceLocation BIG_BOTTLE = NetherVineryIdentifier.of("big_bottle");
+    public static final ResourceLocation FOUR_BOTTLE = NetherVineryIdentifier.of("four_bottle");
+    public static final ResourceLocation NINE_BOTTLE = NetherVineryIdentifier.of("nine_bottle");
+    public static final ResourceLocation WINE_BOTTLE = NetherVineryIdentifier.of("wine_bottle");
     
 
     public static Set<Block> registerBlocks(Set<Block> blocks) {
